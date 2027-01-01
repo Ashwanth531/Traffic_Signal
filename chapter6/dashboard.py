@@ -72,6 +72,8 @@ def load_model():
     )
 
     model_path = os.path.abspath(model_path)
+    if not os.path.exists(model_path):
+        model_path = "yolo11n.pt"
     m = YOLO(model_path)
 
     # Pre-warm: run a dummy inference so the first real frame is instant
